@@ -27,8 +27,18 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 .cache
 *.tsbuildinfo
 
+# Next.js
+.next
+
+# Database (local SQLite)
+db/*.db
+db/*.db-journal
+
 # IntelliJ based IDEs
 .idea
 
 # Finder (MacOS) folder config
 .DS_Store
+
+# Upload folder
+upload/

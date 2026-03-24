@@ -1,9 +1,0 @@
-{
-  "/api/auth/[...nextauth]/route": "app/api/auth/[...nextauth]/route.js",
-  "/api/auth/session/route": "app/api/auth/session/route.js",
-  "/api/clubs/route": "app/api/clubs/route.js",
-  "/api/players/route": "app/api/players/route.js",
-  "/api/user/login/route": "app/api/user/login/route.js",
-  "/api/user/me/route": "app/api/user/me/route.js",
-  "/page": "app/page.js"
-}

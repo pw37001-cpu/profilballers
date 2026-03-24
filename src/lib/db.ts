@@ -1,15 +1,18 @@
 import { PrismaClient } from "@prisma/client";
 import { PrismaLibSql } from "@prisma/adapter-libsql";
-import { join } from "path";
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
 };
 
 function createPrismaClient() {
-  const dbPath = join(process.cwd(), "db", "database.db");
+  // Use Turso database URL if available (for production/Vercel)
+  // Otherwise use local SQLite file (for development)
+  const databaseUrl = process.env.TURSO_DATABASE_URL || process.env.DATABASE_URL || "file:./db/database.db";
+  
   const adapter = new PrismaLibSql({
-    url: `file:${dbPath}`,
+    url: databaseUrl,
+    authToken: process.env.TURSO_AUTH_TOKEN,
   });
   
   return new PrismaClient({

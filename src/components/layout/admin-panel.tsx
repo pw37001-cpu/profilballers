@@ -38,9 +38,13 @@ import {
   RefreshCw,
   Lock,
   Calendar,
+  Bot,
+  Settings,
 } from "lucide-react";
 import { MatchManager } from "@/components/admin/match-manager";
 import { PlayerEditor } from "@/components/admin/player-editor";
+import { AIAssistantChat } from "@/components/admin/ai-assistant-chat";
+import { AISiteManagerChat } from "@/components/admin/ai-site-manager-chat";
 
 interface UserData {
   id: string;
@@ -252,7 +256,7 @@ export function AdminPanel() {
   return (
     <div className="space-y-6">
       <Tabs value={adminTab} onValueChange={(v: any) => setAdminTab(v)}>
-        <TabsList className="grid w-full grid-cols-4">
+        <TabsList className="grid w-full grid-cols-6">
           <TabsTrigger value="players" className="gap-2">
             <Users className="w-4 h-4" />
             Joueurs
@@ -273,6 +277,14 @@ export function AdminPanel() {
           <TabsTrigger value="export" className="gap-2">
             <Download className="w-4 h-4" />
             Export
+          </TabsTrigger>
+          <TabsTrigger value="site-settings" className="gap-2">
+            <Settings className="w-4 h-4" />
+            Site
+          </TabsTrigger>
+          <TabsTrigger value="ai-assistant" className="gap-2">
+            <Bot className="w-4 h-4" />
+            IA
           </TabsTrigger>
         </TabsList>
 
@@ -522,6 +534,124 @@ export function AdminPanel() {
         {/* Matches Tab */}
         <TabsContent value="matches" className="space-y-4">
           <MatchManager />
+        </TabsContent>
+
+        {/* AI Assistant Tab */}
+        <TabsContent value="ai-assistant" className="space-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="lg:col-span-2">
+              <AIAssistantChat />
+            </div>
+            <div className="space-y-4">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-base">Guide de l'Assistant IA</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4 text-sm">
+                  <div>
+                    <h4 className="font-medium mb-2">📝 Commandes courantes</h4>
+                    <ul className="space-y-1 text-muted-foreground">
+                      <li>• "Combien de joueurs y a-t-il ?"</li>
+                      <li>• "Montre les joueurs en attente"</li>
+                      <li>• "Approuve [nom du joueur]"</li>
+                      <li>• "Recherche [nom]"</li>
+                      <li>• "Liste les clubs"</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="font-medium mb-2">✏️ Modifications</h4>
+                    <ul className="space-y-1 text-muted-foreground">
+                      <li>• "Change la taille de [joueur] à 195cm"</li>
+                      <li>• "Modifie le club de [joueur]"</li>
+                      <li>• "Supprime [joueur]"</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="font-medium mb-2">🏆 Clubs</h4>
+                    <ul className="space-y-1 text-muted-foreground">
+                      <li>• "Ajoute un club [nom] à [ville]"</li>
+                      <li>• "Liste les clubs par niveau"</li>
+                    </ul>
+                  </div>
+                </CardContent>
+              </Card>
+              <Card className="bg-primary/5 border-primary/20">
+                <CardContent className="pt-4">
+                  <p className="text-sm text-muted-foreground">
+                    💡 <strong>Astuce :</strong> L'assistant comprend le langage naturel. 
+                    Décrivez ce que vous voulez faire et il exécutera l'action appropriée.
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </TabsContent>
+
+        {/* Site Settings Tab with AI Manager */}
+        <TabsContent value="site-settings" className="space-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="lg:col-span-2">
+              <Card className="h-full">
+                <AISiteManagerChat />
+              </Card>
+            </div>
+            <div className="space-y-4">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-base">🎨 Modification de l'interface</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4 text-sm">
+                  <div>
+                    <h4 className="font-medium mb-2">Couleurs</h4>
+                    <ul className="space-y-1 text-muted-foreground">
+                      <li>• "Change la couleur en bleu"</li>
+                      <li>• "Utilise le thème vert"</li>
+                      <li>• "Couleur principale: violet"</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="font-medium mb-2">Textes</h4>
+                    <ul className="space-y-1 text-muted-foreground">
+                      <li>• "Modifie le titre du site"</li>
+                      <li>• "Change le texte du hero"</li>
+                      <li>• "Modifie le footer"</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h4 className="font-medium mb-2">Contact</h4>
+                    <ul className="space-y-1 text-muted-foreground">
+                      <li>• "Ajoute l'email contact"</li>
+                      <li>• "Configure les réseaux sociaux"</li>
+                    </ul>
+                  </div>
+                </CardContent>
+              </Card>
+              <Card>
+                <CardHeader>
+                  <CardTitle className="text-base">📄 Pages personnalisées</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-2 text-sm">
+                  <p className="text-muted-foreground">Créez des pages via l'IA :</p>
+                  <ul className="space-y-1 text-muted-foreground">
+                    <li>• "Crée une page À propos"</li>
+                    <li>• "Ajoute une page Contact"</li>
+                    <li>• "Crée une page Mentions légales"</li>
+                  </ul>
+                </CardContent>
+              </Card>
+              <Card className="bg-gradient-to-br from-primary/10 to-primary/5 border-primary/20">
+                <CardContent className="pt-4">
+                  <p className="text-sm">
+                    🚀 <strong>Modifications instantanées</strong><br/>
+                    <span className="text-muted-foreground">
+                      Les changements sont appliqués immédiatement. 
+                      Rafraîchissez la page pour voir les modifications.
+                    </span>
+                  </p>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
         </TabsContent>
       </Tabs>
 

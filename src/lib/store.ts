@@ -164,8 +164,8 @@ interface AppState {
   setAuthModalOpen: (open: boolean) => void;
 
   // Admin
-  adminTab: "players" | "clubs" | "export" | "matches";
-  setAdminTab: (tab: "players" | "clubs" | "export" | "matches") => void;
+  adminTab: "players" | "clubs" | "export" | "matches" | "ai-assistant" | "site-settings";
+  setAdminTab: (tab: "players" | "clubs" | "export" | "matches" | "ai-assistant" | "site-settings") => void;
 }
 
 const defaultFilters: Filters = {

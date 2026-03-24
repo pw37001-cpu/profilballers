@@ -181,6 +181,58 @@ model Match {
   @@index([awayClubId])
 }
 
+// SiteSettings - Site configuration and customization
+model SiteSettings {
+  id              String   @id @default(cuid())
+  // Site Info
+  siteName        String   @default("ProfilBallers")
+  siteDescription String   @default("L'annuaire des joueurs de basketball ivoirien")
+  siteLogo        String?
+  siteFavicon     String?
+  // Hero Section
+  heroTitle       String   @default("Découvrez les talents du basketball ivoirien")
+  heroSubtitle    String   @default("L'annuaire des joueurs de N1, N2 et N3")
+  heroButtonText  String   @default("Explorer les joueurs")
+  // Colors (Tailwind classes)
+  primaryColor    String   @default("orange")
+  accentColor     String   @default("amber")
+  // Contact
+  contactEmail    String?
+  contactPhone    String?
+  contactAddress  String?
+  // Social Links
+  facebookUrl     String?
+  twitterUrl      String?
+  instagramUrl    String?
+  youtubeUrl      String?
+  // Footer
+  footerText      String   @default("© 2024 ProfilBallers. Tous droits réservés.")
+  // Feature Flags
+  enableRegistration Boolean @default(true)
+  enableSubmission   Boolean @default(true)
+  enableMatches      Boolean @default(true)
+  // SEO
+  metaKeywords    String?
+  metaAuthor      String?
+  // Custom CSS
+  customCss       String?
+  // Timestamps
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// CustomPage - Custom pages created via AI
+model CustomPage {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  content     String   // HTML or Markdown content
+  isPublished Boolean  @default(false)
+  showInMenu  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
 // PlayerMatchStats - Individual player statistics for a specific match
 model PlayerMatchStats {
   id        String   @id @default(cuid())

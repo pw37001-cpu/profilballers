@@ -1,0 +1,3 @@
+{
+  "/api/matches/[id]/stats/batch/route": "app/api/matches/[id]/stats/batch/route.js"
+}
